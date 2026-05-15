@@ -1,0 +1,483 @@
+/* =============================================
+   GitHub Finder - 스타일시트
+   카드 UI 기반, 반응형 레이아웃
+   ============================================= */
+
+/* ── 기본 리셋 및 전역 설정 ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* 색상 변수 */
+  --color-bg: #f0f2f5;
+  --color-header-bg: #24292e;
+  --color-header-text: #ffffff;
+  --color-primary: #0366d6;
+  --color-primary-hover: #0256b9;
+  --color-card-bg: #ffffff;
+  --color-border: #e1e4e8;
+  --color-text-main: #24292e;
+  --color-text-sub: #586069;
+  --color-text-muted: #959da5;
+  --color-success: #28a745;
+  --color-error: #d73a49;
+  --color-warning: #f66a0a;
+  --color-loading: #0366d6;
+  --color-stat-bg: #f6f8fa;
+  --color-footer-bg: #24292e;
+  --color-footer-text: #959da5;
+
+  /* 크기 변수 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.14);
+  --transition: 0.2s ease;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+/* ── 헤더 ── */
+.header {
+  background-color: var(--color-header-bg);
+  padding: 16px 24px;
+  text-align: center;
+}
+
+.header__title {
+  color: var(--color-header-text);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 4px;
+}
+
+.header__subtitle {
+  color: #8b949e;
+  font-size: 0.9rem;
+}
+
+/* ── 메인 컨테이너 ── */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+/* ── 검색창 영역 ── */
+.search-section {
+  margin-bottom: 28px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: var(--color-card-bg);
+  color: var(--color-text-main);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(3, 102, 214, 0.15);
+}
+
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-btn {
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.search-btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.search-btn:active {
+  transform: scale(0.97);
+}
+
+.search-btn:disabled {
+  background-color: var(--color-text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── 상태 메시지 영역 ── */
+.message-section {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.message {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* 메시지 타입별 스타일 */
+.message.loading {
+  color: var(--color-loading);
+  background-color: #e8f0fe;
+  border: 1px solid #c5d8f8;
+}
+
+.message.error {
+  color: var(--color-error);
+  background-color: #ffeef0;
+  border: 1px solid #f9c0c5;
+}
+
+.message.info {
+  color: var(--color-text-sub);
+  background-color: var(--color-stat-bg);
+  border: 1px solid var(--color-border);
+}
+
+/* ── 유틸리티: 숨김 클래스 ── */
+.hidden {
+  display: none !important;
+}
+
+/* ── 프로필 카드 ── */
+.profile-section {
+  margin-bottom: 32px;
+}
+
+.profile-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* 프로필 이미지 */
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* 프로필 정보 영역 */
+.profile-info {
+  flex: 1;
+  min-width: 0; /* 텍스트 넘침 방지 */
+}
+
+.profile-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 2px;
+}
+
+.profile-login {
+  font-size: 1rem;
+  color: var(--color-text-sub);
+  margin-bottom: 10px;
+}
+
+.profile-bio {
+  font-size: 0.95rem;
+  color: var(--color-text-sub);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* 추가 프로필 정보 목록 (회사, 지역, 링크, 가입일) */
+.profile-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.profile-meta {
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+.profile-meta a {
+  color: var(--color-primary);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.profile-meta a:hover {
+  text-decoration: underline;
+}
+
+/* GitHub 프로필 링크 버튼 */
+.profile-link {
+  display: inline-block;
+  padding: 7px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.profile-link:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* ── 통계 배지 영역 ── */
+.profile-stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.stat-badge {
+  background-color: var(--color-stat-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.85rem;
+  color: var(--color-text-sub);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-badge strong {
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+/* ── 저장소 목록 영역 ── */
+.repos-section {
+  /* 기본 표시 상태 */
+}
+
+.repos-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.repos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 저장소 카드 */
+.repo-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition), transform var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.repo-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* 저장소 이름 링크 */
+.repo-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.repo-name a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.repo-name a:hover {
+  text-decoration: underline;
+}
+
+/* 저장소 설명 */
+.repo-description {
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+  line-height: 1.5;
+}
+
+.repo-description.no-desc {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* 저장소 메타 정보 (업데이트 날짜 등) */
+.repo-meta {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* 저장소 통계 영역 (Stars / Watchers / Forks) */
+.repo-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* 통계 배지 공통 스타일 */
+.repo-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: default;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.repo-stat:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.93);
+}
+
+/* Stars 배지 — 노란색 계열 */
+.repo-stat--stars {
+  background-color: #fff8e1;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+/* Watchers 배지 — 파란색 계열 */
+.repo-stat--watchers {
+  background-color: #e8f0fe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+/* Forks 배지 — 초록색 계열 */
+.repo-stat--forks {
+  background-color: #e6ffed;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* ── 푸터 ── */
+.footer {
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  text-align: center;
+  padding: 16px;
+  font-size: 0.85rem;
+}
+
+/* =============================================
+   반응형 레이아웃 (모바일 대응)
+   ============================================= */
+
+/* 태블릿 이하 (768px) */
+@media (max-width: 768px) {
+  .container {
+    padding: 24px 12px 40px;
+  }
+
+  .profile-card {
+    flex-direction: column;  /* 세로 배치로 전환 */
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile-stats {
+    justify-content: center;
+  }
+
+  .profile-name {
+    font-size: 1.2rem;
+  }
+}
+
+/* 모바일 (480px 이하) */
+@media (max-width: 480px) {
+  .header__title {
+    font-size: 1.3rem;
+  }
+
+  .search-box {
+    flex-direction: column; /* 검색창과 버튼 세로 배치 */
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+
+  .stat-badge {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+  }
+
+  .repo-card {
+    padding: 14px 16px;
+  }
+}

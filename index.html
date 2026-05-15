@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== 헤더 영역 ===== -->
+  <header class="header">
+    <h1 class="header__title">GitHub Finder</h1>
+    <p class="header__subtitle">GitHub 사용자 검색 앱</p>
+  </header>
+
+  <!-- ===== 메인 콘텐츠 영역 ===== -->
+  <main class="container">
+
+    <!-- 1. 검색창 영역 -->
+    <section class="search-section">
+      <div class="search-box">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="GitHub 사용자명을 입력하세요..."
+          autocomplete="off"
+        />
+        <button id="search-btn" class="search-btn">검색</button>
+      </div>
+    </section>
+
+    <!-- 2. 상태 메시지 영역 (로딩, 에러, 안내 메시지 표시) -->
+    <section id="message-section" class="message-section hidden">
+      <p id="message" class="message"></p>
+    </section>
+
+    <!-- 3. 사용자 프로필 영역 (JavaScript로 동적 렌더링) -->
+    <section id="profile-section" class="profile-section hidden">
+      <!-- renderProfile() 함수가 이 영역에 내용을 채웁니다 -->
+    </section>
+
+    <!-- 4. 저장소 목록 영역 (JavaScript로 동적 렌더링) -->
+    <section id="repos-section" class="repos-section hidden">
+      <h2 class="repos-title">최신 저장소</h2>
+      <div id="repos-list" class="repos-list">
+        <!-- renderRepos() 함수가 이 영역에 카드를 채웁니다 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== 푸터 영역 ===== -->
+  <footer class="footer">
+    <p>GitHub Finder</p>
+  </footer>
+
+  <!-- JavaScript 파일 연결 (DOM 로드 후 실행되도록 body 끝에 배치) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
